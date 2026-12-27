@@ -1,0 +1,27 @@
+{
+ "target_tokens": 49000,
+ "prompt_tokens_est": 28888,
+ "usage": {
+  "completion_tokens": 89,
+  "prompt_tokens": 28910,
+  "total_tokens": 28999,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  }
+ },
+ "wall_s": 38.05,
+ "prefill_tps": 795.8,
+ "decode_tps": 51.6,
+ "predicted_n": 89,
+ "draft_n": 62,
+ "draft_acc": 0.919,
+ "finish": "stop",
+ "content_chars": 107,
+ "reasoning_chars": 156,
+ "answer": "blue cluster deployment code: ORBIT-7731\nmigration window: Thursday 03:40 UTC\nrollback owner: Mira Kowalski",
+ "facts_found": {
+  "ORBIT-7731": true,
+  "Thursday 03:40 UTC": true,
+  "Mira Kowalski": true
+ }
+}

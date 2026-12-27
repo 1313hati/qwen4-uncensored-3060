@@ -23,7 +23,8 @@ last section shows the measured memory/bandwidth wall and the two routes that co
 | GPU | RTX 3060 12 GB (360 GB/s theoretical), CUDA arch 86 |
 | CPU / RAM | Ryzen 7 3800X 8C/16T, **23.35 GiB usable RAM** (this box exposes 24,478,840 kB) |
 | Runtime | llama.cpp 1.2.0-dev, commit `a08d6ab7`, in-graph MoE expert cache + pinned-host experts |
-| Best decode | **64.0 tok/s** long-run greedy mean (61.1 / 66.1 / 64.7); **64.5** probabilistic; short-probe mean up to **67.0**; single prompt peak **74.3** |
+| Best decode | **64–67 tok/s** at 8K context: 64.0 long-run greedy mean (61.1 / 66.1 / 64.7), 64.5 probabilistic, single prompt peak 74.3 |
+| Best decode, 32K context | **55–56 tok/s** short-prompt mean (3,000 MiB cache, share 0.40–0.45); 51.6–56.6 tok/s decode on a 28.9K-token prompt; prefill 796–878 tok/s |
 | Draft acceptance | 0.71–0.79 mean (MTP, 2 draft tokens) |
 | Cache | 3,298.3 MiB for 16,224 MiB host experts, 45% CPU share, **76.26% hit rate** |
 | Quality | same weights; greedy output with MTP vs no speculation **byte-identical** |
@@ -99,8 +100,9 @@ What each part does:
   itself; no draft model is loaded. Keep default greedy draft sampling for exact greedy parity.
   Probabilistic draft sampling was faster in one short probe (67.0 vs 64.3 mean) but the long-run
   difference was noise (64.5 vs 64.0), so the safe default is used here.
-- **8K context.** 8,192 tokens with q8_0 KV cache is what the measurements used. A 64K context
-  needs a smaller MoE cache or more memory; that trade-off was not measured in this study.
+- **Context.** 8,192 tokens with q8_0 KV cache is the default recipe; the 32K follow-up measured
+  `-c 32768` with `--moe-cache-mib 3000` (other flags unchanged) at 55–56 tok/s. 64K still needs a
+  smaller cache and was not measured.
 - **Engram table.** `per_layer_token_embd=CPU` and `-lzm on` keep the 11.52 GB n-gram table lazy on
   the CPU instead of loading it into VRAM or pinned RAM.
 
@@ -170,6 +172,45 @@ Even at `-ub 2048` the compute buffer left only 504.7 MiB free, while decode dro
 and GPU use rose to 11,733 MiB. Smaller ubatches hurt prefill/CPU-share throughput (down to 49.7
 at 256). The cache stayed at 3,298.3 MiB for every batch size and the 76.26% hit rate was
 unchanged, so batch sizing does not shift the memory wall.
+
+## 32K context follow-up
+
+The 8K recipe is not the only context size that fits. Raising `-c` to 32768 with q8_0 KV adds only
+about 382 MiB of VRAM over the 8K build (the hybrid sparse-attention KV is small), so the expert
+cache has to give up roughly 300 MiB: **`--moe-cache-mib 3000`** keeps the same 12 GB card within
+its limit (11,707 MiB used including desktop; ~580 MiB headroom). Host layout, threads, MTP and
+CPU-share flags are unchanged.
+
+| 32K configuration | Decode tok/s (3 × 600-token probes) | Draft acc | Cache hit rate |
+|---|---:|---:|---:|
+| cache 2,800 MiB, share 0.45 | 54.8 (56.0 / 55.7 / 52.7) | 0.739 | — |
+| cache 3,000 MiB, share 0.45 | 55.0 (45.5 / 61.7 / 57.7) | 0.738 | 73.05% |
+| cache 3,000 MiB, share 0.50 | 53.8 (55.9 / 45.2 / 60.3) | 0.683 | — |
+| cache 3,000 MiB, share 0.40 | **56.0** (61.4 / 55.5 / 51.2) | 0.778 | 71.92% |
+
+Per-run speed varies with MTP acceptance (0.68–0.78 mean), as at 8K. The 32K result is **~55–56
+tok/s**, about 13% below the 8K 64.0 tok/s, and the hit rate falls from 76.26% to 71.9–73.1%
+because the cache is 300 MiB smaller. Share 0.40–0.45 is the useful band; 0.50 was slower.
+
+**Long-context retrieval test (28,910 prompt tokens):** a synthetic engineering handoff with three
+facts planted at ~20%, ~50% and ~80% of the document was sent with temperature 0 and a 800-token
+cap.
+
+- prompt tokens 28,910; wall 34.5 s at share 0.45 (prefill **877.8 tok/s**), decode **56.6 tok/s**,
+  draft acceptance 0.919; answer returned all three facts exactly (`ORBIT-7731`,
+  `Thursday 03:40 UTC`, `Mira Kowalski`).
+- share 0.40 repeat: 38.05 s wall, prefill **795.8 tok/s**, decode **51.6 tok/s**, acceptance 0.919,
+  all three facts exact.
+- a 15,380-token version also passed 3/3 (prefill 765.6 tok/s, decode 56.9 tok/s).
+
+The `ubatch > 8` prefill path is the weak spot in the cache: the shutdown log showed **18.85%**
+hits for ubatches above 8 (3.5K lookups, 1.69 GB uploaded) versus 71.9–73.1% for decode ubatches.
+That is why long prompt prefill runs at ~800–880 tok/s while decode stays above 50. A 29K-token
+agent prompt costs roughly 33–38 s of prefill and then decodes at ~52–57 tok/s on this box.
+
+For a 32K daily-driver config use `-c 32768 --moe-cache-mib 3000 --moe-cache-cpu-share 0.45`; the
+measured alternative 0.40 is within noise and slightly better on the short probes. 64K context
+was not measured; it will need a smaller cache again.
 
 ## What did not work
 
@@ -258,7 +299,7 @@ model verifies every token.
 | `data/tests.json` | uncensored and coding test outputs |
 | `data/parity_*.txt` | MTP vs no-speculation greedy texts (byte-identical pair) |
 | `data/parallel.jsonl` | multi-stream aggregate runs |
-| `x_publish_result.json` | live X post/article ids and verification |
+| `data/long_32k.json` | 28,910-token retrieval test result (32K config) |
 
 ## Reproduce checklist
 
@@ -266,7 +307,8 @@ model verifies every token.
    `-00001-of-00002.gguf` shard and `BIN` to the commit `a08d6ab7` llama-server.
 2. Confirm the machine has **~16 GB of free RAM** that can be pinned (close desktop apps) and
    **~11.7 GB free VRAM**. On this box systemd-oomd killed runs that tried to pin more.
-3. Run `scripts/run-server.sh` (8K context, q8_0 KV, MTP draft 2, CPU share 0.45).
+3. Run `scripts/run-server.sh` (8K default; use `CTX=32768 CACHE=3000` for the measured 32K
+   config, with q8_0 KV, MTP draft 2 and CPU share 0.45).
 4. Warm the cache with 64-token requests, then probe with 600-token coding prompts at temperature
    0.6 and reasoning effort low.
 5. Check `--log-verbosity 4` at startup for `MoE cache size`, `borrow_create`, and the final
@@ -274,7 +316,8 @@ model verifies every token.
 6. For strict output equivalence, run the same temperature-0 request twice — once with
    `--spec-type draft-mtp --spec-draft-n-max 2` and once with `--spec-type none` — and compare
    `content` and `reasoning_content`.
-7. For 64K use, lower `--moe-cache-mib` (and/or KV precision) until it fits; that configuration was
+7. For 32K use, set `CTX=32768 CACHE=3000` (measured: 55–56 tok/s short probes, 28.9K retrieval
+   passed 3/3). For 64K, lower `--moe-cache-mib` again (and/or KV precision) until it fits; 64K was
    not measured here.
 
 ## Credits
