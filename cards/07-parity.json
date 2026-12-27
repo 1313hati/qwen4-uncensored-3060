@@ -1,0 +1,41 @@
+{
+ "no": "07",
+ "topic": "qwen4-35b-a3b uncensored · tests",
+ "kind": "photo",
+ "scheme": "dark",
+ "photo": "photos/parity.jpg",
+ "pos": "50% 50%",
+ "veil": "left",
+ "veilW": "62%",
+ "title": "Tests: 4/4 answered, [byte-identical] greedy output",
+ "titleSize": 48,
+ "lede": "Four uncensored-behaviour prompts were answered without refusals; the coding self-test passed on the third attempt; and MTP vs no-speculation greedy output compared byte-for-byte identical. No benchmark suites were run, as asked.",
+ "meta": [
+  [
+   "Uncensored prompts",
+   "4/4 answered · 0 refusals"
+  ],
+  [
+   "Coding test",
+   "passed on attempt 3"
+  ],
+  [
+   "Parity (MTP vs draft 0)",
+   "95 + 567 chars byte-identical"
+  ],
+  [
+   "Reasoning off",
+   "48.5 tok/s — slower"
+  ],
+  [
+   "64K context",
+   "not measured; cache must shrink"
+  ],
+  [
+   "110 tok/s target",
+   "not reached · memory wall"
+  ]
+ ],
+ "hardware": "RTX 3060 12 GB · Qwen4-35B-A3B Uncensored",
+ "foot": "raw data: data/probes.jsonl · data/tests.json"
+}

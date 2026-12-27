@@ -1,0 +1,5 @@
+Simple task. Provide code only.
+
+Merge intervals: sort by start, merge.
+
+Three example asserts.

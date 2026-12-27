@@ -1,0 +1,41 @@
+{
+ "no": "02",
+ "topic": "qwen4-35b-a3b uncensored · memory",
+ "kind": "photo",
+ "scheme": "light",
+ "photo": "photos/memory_wall.jpg",
+ "pos": "50% 50%",
+ "veil": "left",
+ "veilW": "62%",
+ "title": "21.94 GB of experts, [16,224 MiB pinned], 9 layers on GPU",
+ "titleSize": 48,
+ "lede": "The hot path is expert slabs, not attention. The stable recipe pins layers 9–39 in host RAM, keeps the nine small q5_K layers on the GPU and puts a 3.3 GB expert cache on top — then logs a 76.26% cache hit rate.",
+ "meta": [
+  [
+   "Model file",
+   "24.71 GB · UD-Q4_K_XL · 2 shards"
+  ],
+  [
+   "Experts",
+   "21.94 GB of 24.71 GB"
+  ],
+  [
+   "Layers / experts",
+   "40 · 256 routed · 8 active"
+  ],
+  [
+   "Host experts pinned",
+   "16,224 MiB"
+  ],
+  [
+   "GPU layers 0–8",
+   "4.38 GB"
+  ],
+  [
+   "Cache / hit rate",
+   "3,298 MiB · 76.26%"
+  ]
+ ],
+ "hardware": "Ryzen 7 3800X · 23.35 GiB usable RAM · RTX 3060 12 GB",
+ "foot": "cold page cache 15.3 → warm 30.5 tok/s"
+}

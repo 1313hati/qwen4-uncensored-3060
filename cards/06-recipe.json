@@ -1,0 +1,41 @@
+{
+ "no": "06",
+ "topic": "qwen4-35b-a3b uncensored · recipe",
+ "kind": "photo",
+ "scheme": "light",
+ "photo": "photos/recipe_ladder.jpg",
+ "pos": "50% 50%",
+ "veil": "left",
+ "veilW": "62%",
+ "title": "The recipe: 9 layers GPU, [3.3 GB cache], 45% share",
+ "titleSize": 48,
+ "lede": "Pin layers 9–39 with -ot and --load-mode dio, leave layers 0–8 on the GPU, give the cache 3,300 MiB and the CPU 45% of misses, keep MTP at 2 draft tokens, and stay at 8K context. That is the whole trick — the rest was measurement.",
+ "meta": [
+  [
+   "GPU layers / host layers",
+   "0–8 (q5_K) / 9–39 pinned"
+  ],
+  [
+   "Cache / CPU share",
+   "3,300 MiB / 0.45"
+  ],
+  [
+   "Threads",
+   "-t 8 -tb 8"
+  ],
+  [
+   "Speculation",
+   "draft-mtp · n-max 2 · greedy"
+  ],
+  [
+   "Context",
+   "8,192 q8_0 KV"
+  ],
+  [
+   "Host limit",
+   "16,224 MiB before oomd/swap"
+  ]
+ ],
+ "hardware": "RTX 3060 12 GB · 23.35 GiB usable RAM",
+ "foot": "candidate for a 32 GB machine: all 40 layers pinned + 7–8 GB cache"
+}

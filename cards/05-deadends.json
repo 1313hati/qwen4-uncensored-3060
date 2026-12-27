@@ -1,0 +1,41 @@
+{
+ "no": "05",
+ "topic": "qwen4-35b-a3b uncensored · dead ends",
+ "kind": "photo",
+ "scheme": "dark",
+ "photo": "photos/dead_ends.jpg",
+ "pos": "50% 50%",
+ "veil": "left",
+ "veilW": "62%",
+ "title": "DFlash2 drafts: [24–39%] acceptance, 40–51 tok/s",
+ "titleSize": 48,
+ "lede": "Public DFlash2 drafts for Qwen4 — base, Agent and abliterated — all lost to the built-in MTP head; abliteration moves the hidden states the draft depends on. n-gram speculation, two-way speculation and SMT batch threads were dead ends too.",
+ "meta": [
+  [
+   "Base DFlash2 Q8",
+   "40.4 tok/s · acc 0.25"
+  ],
+  [
+   "DFlash2 Agent Q4 n=4",
+   "50.9 tok/s · acc 0.39"
+  ],
+  [
+   "DFlash2 abliterated n=7",
+   "42.9 tok/s · acc 0.24"
+  ],
+  [
+   "Pure ngram-simple",
+   "32.4 tok/s"
+  ],
+  [
+   "MTP + ngram-simple",
+   "59.2 tok/s"
+  ],
+  [
+   "Best parallel aggregate",
+   "72.9 tok/s (2 streams)"
+  ]
+ ],
+ "hardware": "RTX 3060 12 GB · same weights throughout",
+ "foot": "rejected → MTP draft 2 on the proven layout"
+}

@@ -1,0 +1,41 @@
+{
+ "no": "03",
+ "topic": "qwen4-35b-a3b uncensored · pipeline",
+ "kind": "photo",
+ "scheme": "dark",
+ "photo": "photos/pipeline_split.jpg",
+ "pos": "50% 50%",
+ "veil": "left",
+ "veilW": "62%",
+ "title": "One graph, [two lanes]: 45% of misses on the CPU",
+ "titleSize": 48,
+ "lede": "New llama.cpp build a08d6ab7 runs the MoE cache inside the CUDA graph, lets the CPU compute part of the misses while the graph runs, and keeps the rest on the PCIe upload lane. 8 threads, 45% CPU share was the optimum of the sweep.",
+ "meta": [
+  [
+   "Build",
+   "llama.cpp 1.2.0-dev · a08d6ab7"
+  ],
+  [
+   "Load mode / thread split",
+   "dio pinned · 8 threads"
+  ],
+  [
+   "CPU share / cache",
+   "45% · 3,300 MiB"
+  ],
+  [
+   "MTP draft",
+   "2 tokens · acceptance 0.71–0.79"
+  ],
+  [
+   "Context",
+   "8,192 · q8_0 KV"
+  ],
+  [
+   "Prefill",
+   "114–128 tok/s"
+  ]
+ ],
+ "hardware": "RTX 3060 12 GB · Qwen4-35B-A3B Uncensored",
+ "foot": "December 2026 · llama.cpp 1.2.0-dev a08d6ab7"
+}

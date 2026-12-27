@@ -1,0 +1,41 @@
+{
+ "no": "04",
+ "topic": "qwen4-35b-a3b uncensored · speed",
+ "kind": "photo",
+ "scheme": "light",
+ "photo": "photos/acceptance.jpg",
+ "pos": "50% 50%",
+ "veil": "left",
+ "veilW": "62%",
+ "title": "30 tok/s → [64–67] tok/s, no re-quant",
+ "titleSize": 52,
+ "lede": "Long 600-token runs average 64.0 tok/s with greedy MTP and 64.5 with probabilistic draft sampling; short probes peaked at 67.0 mean and one prompt hit 74.3. Removing speculation drops the same layout to 43.6–45.9.",
+ "meta": [
+  [
+   "Stock mmap, warm",
+   "25.8 → 30.5 tok/s"
+  ],
+  [
+   "All-CPU mmap pool, warm",
+   "37.5 → 39.4"
+  ],
+  [
+   "30 CPU layers + 1.6 GB cache",
+   "46.0 → 58.0"
+  ],
+  [
+   "9 GPU layers + 3.3 GB cache",
+   "64.3"
+  ],
+  [
+   "Final long run",
+   "64.0 tok/s mean"
+  ],
+  [
+   "Peak single prompt",
+   "74.3 tok/s"
+  ]
+ ],
+ "hardware": "RTX 3060 12 GB · Q4_K_XL unchanged",
+ "foot": "decode tok/s · 600-token runs · temp 0.6"
+}

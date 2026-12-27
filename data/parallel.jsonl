@@ -1,0 +1,4 @@
+{"label": "np4_1", "streams": 1, "wall_s": 6.23, "total_tokens": 320, "aggregate_tps": 51.4, "per_stream": [{"decode_tps": 62.2, "draft_acc": 0.73, "wall_s": 6.22}]}
+{"label": "np4_2", "streams": 2, "wall_s": 8.78, "total_tokens": 640, "aggregate_tps": 72.9, "per_stream": [{"decode_tps": 37.8, "draft_acc": 0.689, "wall_s": 8.78}, {"decode_tps": 40.9, "draft_acc": 0.718, "wall_s": 8.65}]}
+{"label": "np4b_2", "streams": 2, "wall_s": 12.06, "total_tokens": 640, "aggregate_tps": 53.1, "per_stream": [{"decode_tps": 30.9, "draft_acc": 0.69, "wall_s": 12.06}, {"decode_tps": 34.0, "draft_acc": 0.772, "wall_s": 11.73}]}
+{"label": "np4b_4", "streams": 4, "wall_s": 18.85, "total_tokens": 1280, "aggregate_tps": 67.9, "per_stream": [{"decode_tps": 18.4, "draft_acc": 0.658, "wall_s": 18.73}, {"decode_tps": 18.7, "draft_acc": 0.681, "wall_s": 18.46}, {"decode_tps": 17.5, "draft_acc": 0.631, "wall_s": 18.84}, {"decode_tps": 18.2, "draft_acc": 0.705, "wall_s": 18.08}]}

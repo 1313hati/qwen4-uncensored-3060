@@ -1,0 +1,16 @@
+{
+ "no": "01",
+ "topic": "qwen4-35b-a3b uncensored · inference optimisation",
+ "kind": "photo",
+ "cover": true,
+ "scheme": "dark",
+ "photo": "photos/hero_qwen4.jpg",
+ "pos": "62% 50%",
+ "veil": "left",
+ "veilW": "66%",
+ "title": "65 tok/s on a 12 GB 3060, [no quality drop]",
+ "titleSize": 58,
+ "lede": "Qwen4-35B-A3B Uncensored pushed from a ~30 tok/s paging baseline to 64–67 tok/s while the UD-Q4_K_XL weights stay untouched — and the measured reason 110 tok/s is a memory wall on this box.",
+ "hardware": "RTX 3060 12 GB · Qwen-Image 2.1 · 19.5:9",
+ "foot": "December 2026"
+}
